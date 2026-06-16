@@ -52,15 +52,18 @@ Results are printed to stdout and saved under `results/`.
 
 ---
 
-## Expected Results
+## Results
 
 | Setting | AUROC | FPR@95 |
 |---------|-------|--------|
-| CIFAR-10 (ID) vs SVHN (OOD), T=1.0 | ~91–94% | ~30–45% |
+| CIFAR-10 (ID) vs SVHN (OOD), T=1.0 | **99.38%** | **0.81%** |
 
-The score distribution plot (`results/score_distribution_full.png`) should show
-the SVHN scores concentrated near 0.1 (uniform over 10 classes)
-and CIFAR-10 scores pushed toward 1.0.
+![Score Distribution](results/score_distribution_full.png)
+
+SVHN scores (OOD) collapse to a sharp spike near 0.1 — CLIP sees nothing recognisable,
+so probability is split evenly across all 10 classes.
+CIFAR-10 scores (ID) spread rightward as CLIP confidently matches each image to a class.
+The two distributions are nearly non-overlapping, producing near-perfect separation.
 
 ---
 
