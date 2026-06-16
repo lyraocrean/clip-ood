@@ -1,0 +1,5 @@
+data/
+results/*.npy
+__pycache__/
+*.pyc
+.env
